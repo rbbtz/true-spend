@@ -4,7 +4,7 @@
 
 [Open the live demo](https://rbbtz.github.io/true-spend/)
 
-![Dashboard showing that November's $4,786 of outgoing money was $2,916 of real spending](docs/screenshot.png)
+![Paper receipt for November with the false charges crossed out](docs/screenshot.png)
 
 The transactions are invented, in the same format Plaid uses for bank data. This is a portfolio project. It does not connect to a bank.
 
@@ -38,6 +38,16 @@ A budget built on the first number is wrong by 64 percent before anyone looks at
 | Finds subscriptions and price increases | Two of the five went up during the year |
 | Asks about money from payment apps | It might be a repaid dinner or a gift, and only the person knows |
 | Lets the person count or ignore any record | The rules will sometimes be wrong, and the fix should take one click |
+| A limit for each category | Shows what is left to spend and turns pink when a limit is passed |
+| Split a purchase | Counts only one share of a dinner or a trip |
+| Cross out a subscription | Shows what dropping it would save in a year |
+| Search and filter | Finds one record in a long month |
+| Your own bank file | Reads a CSV in the browser, labels each record and never uploads or saves it |
+| Download the month | A clean list for taxes or a shared budget |
+
+## How the design works
+
+The main number arrives as a paper receipt, because everyone already knows how to read one. Money that was never spending is crossed out in place, so the person can see both the bank's version and the real one. Each month hangs from a rail as a strip, and a longer strip means more money went out. Pink is the stripe that shows when a receipt roll is ending, so it is saved for warnings.
 
 ## How it works
 
@@ -91,7 +101,7 @@ src/                page logic and styles
 sql/                table, classification rules and reports
 scripts/            sample data, SQLite build, optional Plaid Sandbox download
 data/               the generated sample
-test/               10 tests in JavaScript and Python
+test/               tests in JavaScript and Python
 ```
 
 Built with Python, SQL (SQLite), JavaScript, HTML and CSS, with no frameworks.
