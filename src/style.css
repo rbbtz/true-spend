@@ -1,0 +1,59 @@
+:root { --ink: #1c1d26; --soft: #595d6e; --line: #dcdee6; --real: #086b5f; --not: #b9bcc6; --bg: #fff; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 "Hanken Grotesk", system-ui, sans-serif; }
+h1, h2, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+header, main { max-width: 1160px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px); }
+.name { font-weight: 800; }
+h1 { font-size: clamp(32px, 6vw, 68px); line-height: 1.04; letter-spacing: -.03em; font-weight: 800; margin: 36px 0 30px; text-wrap: balance; }
+h1 span { display: block; }
+h2 { font-size: 24px; font-weight: 800; letter-spacing: -.01em; margin-bottom: 4px; }
+
+.strip { display: flex; gap: 2px; height: clamp(56px, 9vw, 96px); }
+.strip i { display: block; min-width: 3px; }
+.real { background: var(--real); }
+.not { background: repeating-linear-gradient(135deg, var(--not) 0 3px, #eceef3 3px 8px); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px 28px; margin: 22px 0 0; }
+.steps dt { font-weight: 600; }
+.steps dd { color: var(--soft); font-size: 15px; }
+.steps .amt { color: var(--ink); font-size: 24px; font-weight: 800; line-height: 1.2; }
+.ask { margin-top: 26px; padding: 14px 18px; background: #eef6f4; border-left: 5px solid var(--real); }
+.ask:empty { display: none; }
+.ask button, #undo { border: 0; border-radius: 4px; background: var(--ink); color: #fff; font-weight: 600; padding: 8px 14px; }
+.ask button { margin-left: 10px; }
+
+main > section, .two { border-top: 2px solid var(--ink); padding: 22px 0 44px; }
+.two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; }
+.key { color: var(--soft); font-size: 15px; }
+.k { display: inline-block; width: 20px; height: 11px; margin-right: 6px; } .k ~ .k { margin-left: 14px; }
+.k.mark { width: 3px; height: 17px; background: var(--ink); vertical-align: -3px; }
+
+.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; margin-top: 18px; }
+.months button { border: 0; background: none; padding: 0 0 6px; text-align: center; font-size: 15px; border-bottom: 5px solid transparent; }
+.months button[aria-pressed="true"] { border-color: var(--ink); font-weight: 800; }
+.months .plot { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 170px; margin-bottom: 6px; }
+.months button:hover .plot { background: #f3f4f8; }
+.months .plot i { display: block; width: 100%; max-width: 46px; margin: 0 auto; }
+.months .plot .not { border-radius: 4px 4px 0 0; }
+.months small { display: block; font-size: 13px; color: var(--soft); font-weight: 400; }
+
+#cats li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.top { display: flex; justify-content: space-between; gap: 16px; } .top b { font-weight: 600; }
+.bar { position: relative; height: 12px; margin-top: 6px; } .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; }
+.bar u { position: absolute; top: -4px; bottom: -4px; width: 3px; background: var(--ink); box-shadow: 0 0 0 1px #fff; }
+#subs li { padding: 12px 0; border-bottom: 1px solid var(--line); } #subs { margin-top: 12px; }
+#subs small, footer { color: var(--soft); font-size: 15px; } .up { font-weight: 600; color: #a3341c !important; }
+
+.scroll { overflow-x: auto; margin: 14px 0; }
+table { width: 100%; border-collapse: collapse; min-width: 560px; }
+th { text-align: left; font-weight: 600; border-bottom: 2px solid var(--ink); } th, td { padding: 8px 12px 8px 0; }
+td { border-bottom: 1px solid var(--line); } .n { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
+tr.off td { color: var(--soft); } tr.off .n { text-decoration: line-through; }
+input { width: 20px; height: 20px; accent-color: var(--real); }
+footer { padding: 0 0 40px; }
+@media (max-width: 760px) {
+  .two { grid-template-columns: 1fr; gap: 40px; } .months { grid-template-columns: repeat(6, 1fr); row-gap: 20px; } .months .plot { height: 110px; }
+  .steps { grid-template-columns: 1fr 1fr; } .ask button { margin: 10px 0 0; display: block; }
+}
