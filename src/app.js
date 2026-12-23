@@ -30,7 +30,7 @@
 
   function slip(s, list) {
     const out = [['Card payment', s.card_payment, 'Those purchases are already listed below.'], ['Moved to savings', s.own_transfer, 'Still yours, in another account.'], ['Pending copies', s.pending, 'Same purchase, listed twice.'], ['Refunds', s.refund, 'The store gave it back.'], ['Your changes', s.by_hand, 'Splits and items you left out.']].filter((x) => x[1]);
-    $('slip').replaceChildren(el('h3', { text: longMonth(month) }), el('p', { class: 'c', text: `${transactions.filter((t) => t.month === month).length} records` }), el('hr'), line('Money out', dollars(s.money_out)), el('hr'),
+    $('slip').replaceChildren(el('h2', { text: longMonth(month) }), el('p', { class: 'c', text: `${transactions.filter((t) => t.month === month).length} records` }), el('hr'), line('Money out', dollars(s.money_out)), el('hr'),
       ...out.flatMap(([n, v, why]) => [line(n, dollars(-v), 'void'), el('p', { class: 'why', text: why })]), el('hr'), ...list.map(([c, v]) => line(label(c), dollars(v))), el('hr'), line('You spent', dollars(s.real_spending), 'big'),
       el('p', { class: 'c', text: s.money_out ? `${Math.round((1 - s.real_spending / s.money_out) * 100)}% of the money out was not spending` : '' }), el('div', { class: 'bars', 'aria-hidden': 'true' }));
   }
@@ -43,7 +43,7 @@
     if (unclear.length) { const t = unclear[0]; $('ask').replaceChildren(el('span', { text: `Someone sent you ${dollars(-t.cents)} through a payment app on ${shortDate(t.date)}. Did it pay you back for something?` }), el('button', { type: 'button', text: 'Yes, lower my spending', on: ['click', () => decide(t.id, true)] }), el('button', { type: 'button', text: 'No, leave it out', on: ['click', () => { changes[t.id] = false; save(); render(); }] })); }
 
     const all = months.map((m) => summarize(transactions, m, changes)), top = Math.max(...all.map((x) => x.money_out), 1);
-    $('months').replaceChildren(...months.map((m, i) => el('button', { type: 'button', 'aria-pressed': String(m === month), 'data-m': m, 'aria-label': `${longMonth(m)}: spent ${dollars(all[i].real_spending)} of ${dollars(all[i].money_out)} money out`, title: `${longMonth(m)}: ${dollars(all[i].real_spending)} of ${dollars(all[i].money_out)}`, on: ['click', () => { month = m; render(); again(`[data-m="${m}"]`); }] },
+    $('months').replaceChildren(...months.map((m, i) => el('button', { type: 'button', 'aria-pressed': String(m === month), 'data-m': m, 'aria-label': `${when(m, { month: 'short' })} ${dollars(all[i].real_spending, true)} spent, ${dollars(all[i].money_out, true)} money out, ${longMonth(m)}`, title: `${longMonth(m)}: ${dollars(all[i].real_spending)} of ${dollars(all[i].money_out)}`, on: ['click', () => { month = m; render(); again(`[data-m="${m}"]`); }] },
       when(m, { month: 'short' }), el('small', { text: ` ${dollars(all[i].real_spending, true)}` }), el('i', { class: 'real', style: { height: `${(Math.max(0, all[i].real_spending) / top) * 215}px` } }), el('i', { class: 'not', style: { height: `${(Math.max(0, all[i].money_out - all[i].real_spending) / top) * 215}px` } }))));
 
     const most = Math.max(...list.map(([c, v]) => Math.max(v, usualBy[c] || 0, limits[c] || 0)), 1);
@@ -65,7 +65,7 @@
     $('listtitle').textContent = `Every record for ${longMonth(month)}`;
     $('rows').replaceChildren(...(rows.length ? rows.map((t) => { const on = counts(t, changes); return el('tr', { class: on ? undefined : 'off' },
       el('td', {}, el('input', { type: 'checkbox', checked: on, 'data-t': t.id, 'aria-label': `Count ${t.merchant}, ${dollars(t.cents)}`, on: ['change', (e) => { decide(t.id, e.target.checked); again(`[data-t="${t.id}"]`); }] })),
-      el('td', { text: shortDate(t.date) }), el('td', { text: t.merchant }), el('td', { text: KINDS[t.kind] || label(t.category) }),
+      el('td', { class: 'when', text: shortDate(t.date) }), el('td', { text: t.merchant }), el('td', { text: KINDS[t.kind] || label(t.category) }),
       el('td', {}, on && t.cents > 0 ? (() => { const s = el('select', { 'aria-label': `Split ${t.merchant}`, 'data-p': t.id, on: ['change', (e) => { const n = Number(e.target.value); if (n === 1) decide(t.id, true); else { changes[t.id] = n; save(); render(); } again(`[data-p="${t.id}"]`); }] }, ...[1, 2, 3, 4, 5, 6].map((n) => el('option', { value: n, text: n === 1 ? 'Nobody' : `${n - 1} other${n > 2 ? 's' : ''}` }))); s.value = people(t, changes); return s; })() : null),
       el('td', { class: 'n', text: dollars(on ? mine(t, changes) : t.cents) })); }) : [el('tr', {}, el('td', { colspan: 6, text: 'No records match. Clear the search or show everything.' }))]));
   }
