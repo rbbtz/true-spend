@@ -4,6 +4,8 @@
 
 [Open the live demo](https://rbbtz.github.io/true-spend/)
 
+[![Test](https://github.com/rbbtz/true-spend/actions/workflows/test.yml/badge.svg)](https://github.com/rbbtz/true-spend/actions/workflows/test.yml)
+
 ![Paper receipt for November with the false charges crossed out](docs/screenshot.png)
 
 The transactions are invented, in the same format Plaid uses for bank data. This is a portfolio project. It does not connect to a bank.
@@ -105,6 +107,24 @@ test/               tests in JavaScript and Python
 ```
 
 Built with Python, SQL (SQLite), JavaScript, HTML and CSS, with no frameworks.
+
+## Quality checks
+
+GitHub Actions runs these on every change:
+
+| Check | Tool |
+|---|---|
+| Code style and common mistakes | [Biome](https://biomejs.dev) |
+| Calculations | Node's built-in test runner and Python unittest |
+| Every page in a real browser, at desktop and phone size | [Playwright](https://playwright.dev) |
+| Accessibility rules, WCAG 2.1 AA | [axe](https://github.com/dequelabs/axe-core) |
+
+```
+npm install
+npm run lint
+npm test
+npm run e2e
+```
 
 ## About
 

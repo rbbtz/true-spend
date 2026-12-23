@@ -3,5 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "license": "MIT",
-  "scripts": { "test": "node --test && python3 -m unittest discover -s test" }
+  "scripts": {
+    "test": "node --test \"test/*.test.js\" && python3 -m unittest discover -s test",
+    "e2e": "playwright test",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1"
+  }
 }
