@@ -459,9 +459,10 @@ footer a {
 }
 @media (max-width: 760px) {
   .discs {
-    right: -70px;
-    max-width: none;
-    opacity: 0.28;
+    right: 16px;
+    top: 14px;
+    width: 58px;
+    height: 58px;
   }
   h1 {
     max-width: none;
