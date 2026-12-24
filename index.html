@@ -8,18 +8,18 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect x='3' y='10' width='15' height='12' fill='%23086b5f'/%3E%3Crect x='20' y='10' width='9' height='12' fill='%23b9bcc6'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://rbbtz.github.io/true-spend/"><meta name="author" content="Rob Betz"><meta property="og:type" content="website"><meta property="og:title" content="True Spend"><meta property="og:description" content="A spending dashboard that separates real spending from transfers, card payments and refunds."><meta property="og:url" content="https://rbbtz.github.io/true-spend/"><meta property="og:image" content="https://rbbtz.github.io/true-spend/docs/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;700&family=Red+Hat+Text:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Red+Hat+Mono:wght@400;500;700&family=Red+Hat+Text:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="src/style.css">
 <script defer blocking="render" src="data/spending.js"></script>
 <script defer blocking="render" src="src/spend.js"></script>
 <script defer blocking="render" src="src/app.js"></script>
 </head>
 <body>
-<header><p class="name">True Spend</p><h1 id="headline"></h1></header>
+<header><div class="discs" aria-hidden="true"><i></i><i></i></div><p class="name">True Spend</p><h1 id="headline"></h1></header>
 <div class="counter">
 <aside><article class="receipt" aria-label="Monthly receipt"><div id="slip"></div></article></aside>
 <main>
-  <section class="rail"><h2>Pick a month</h2><p>A longer slip means more money went out. The striped end was never spending.</p><div class="months" id="months"></div></section>
+  <section class="rail"><h2>Pick a month</h2><p>A longer slip means more money went out. The dotted end was never spending.</p><div class="months" id="months"></div></section>
   <section id="asks" hidden><h2>One question before the total is right</h2><p id="ask"></p></section>
   <section><h2>Where it went</h2><p>Set a limit for a category and the bar turns pink when you pass it.</p><ul id="cats"></ul></section>
   <section><h2>Repeating charges</h2><p id="subtotal"></p><ul id="subs"></ul></section>

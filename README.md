@@ -49,7 +49,7 @@ A budget built on the first number is wrong by 64 percent before anyone looks at
 
 ## How the design works
 
-The main number arrives as a paper receipt, because everyone already knows how to read one. Money that was never spending is crossed out in place, so the person can see both the bank's version and the real one. Each month hangs from a rail as a strip, and a longer strip means more money went out. Pink is the stripe that shows when a receipt roll is ending, so it is saved for warnings.
+The page is printed in two inks, like a Risograph: blue and fluorescent pink. Solid blue is money that was spent. Dots are money that moved without being spent, such as transfers and card payments. The two discs in the header are drawn to scale, so the gap between the bank's number and the real one is visible before you read it. The receipt keeps every removed line on show, crossed out in pink with the reason.
 
 ## How it works
 
