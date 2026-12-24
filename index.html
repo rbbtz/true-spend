@@ -10,6 +10,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;700&family=Red+Hat+Text:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="src/style.css">
+<script defer blocking="render" src="data/spending.js"></script>
+<script defer blocking="render" src="src/spend.js"></script>
+<script defer blocking="render" src="src/app.js"></script>
 </head>
 <body>
 <header><p class="name">True Spend</p><h1 id="headline"></h1></header>
@@ -25,8 +28,5 @@
   <section class="own"><h2>Use your own statement</h2><p>Open a CSV file from your bank. It is read in this browser and never uploaded. The page forgets it when you close the tab.</p><p><label class="file">Choose a CSV file<input type="file" id="file" accept=".csv,text/csv"></label> <button type="button" id="sample" hidden>Back to the sample</button> <span id="filemsg" role="status"></span></p></section>
   <footer>By <a href="https://github.com/rbbtz">Rob Betz</a>. <a href="https://github.com/rbbtz/true-spend">See the code</a>. The sample merchants and amounts are invented, in the format Plaid uses for bank transactions. Nothing here connects to a bank.</footer>
 </main></div>
-<script src="data/spending.js"></script>
-<script src="src/spend.js"></script>
-<script src="src/app.js"></script>
 </body>
 </html>
