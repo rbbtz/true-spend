@@ -1,13 +1,13 @@
-/* A paper receipt on a shop counter. Thermal ink is slightly violet, and pink is the stripe that warns the roll is ending. */
+/* A two-ink Risograph print: blue and fluorescent pink that overprint. Solid blue was spent. Dots mark money that moved without being spent. */
 :root {
-  --ink: #2a2147;
-  --soft: #5d5578;
-  --counter: #b9c6cf;
+  --ink: #17199c;
+  --soft: #4a4c93;
+  --counter: #ff7f9f;
   --paper: #fff;
-  --pink: #e8326e;
-  --line: #d5d2e2;
-  --real: #4a3a9c;
-  --not: repeating-linear-gradient(135deg, #8d84b3 0 2px, #fff 2px 8px);
+  --pink: #ff4d7a;
+  --line: #17199c;
+  --real: #17199c;
+  --not: radial-gradient(circle, #17199c 1.7px, #ffffff00 2px) 0 0 / 6px 6px, #ffb3c5;
   color-scheme: light;
 }
 * {
@@ -46,18 +46,25 @@ select {
   outline-offset: 2px;
 }
 header {
-  padding: 22px clamp(16px, 3.5vw, 52px) 26px;
+  padding: 22px clamp(16px, 3.5vw, 52px) 34px;
+  position: relative;
+  overflow: hidden;
 }
 .name {
   font-weight: 700;
+  position: relative;
+  z-index: 1;
 }
 h1 {
-  font-size: clamp(34px, 5vw, 66px);
-  line-height: 1.02;
+  font:
+    400 clamp(33px, 5vw, 74px) / 1.08 "Dela Gothic One",
+    "Red Hat Text",
+    sans-serif;
   letter-spacing: -0.035em;
-  font-weight: 700;
-  margin-top: 18px;
-  max-width: 22ch;
+  margin-top: 20px;
+  max-width: min(17ch, 62vw);
+  position: relative;
+  z-index: 1;
 }
 h1 span {
   display: block;
@@ -75,94 +82,10 @@ h1 span {
     500 15px / 1.5 "Red Hat Mono",
     ui-monospace,
     monospace;
-  padding: 34px 24px 40px;
+  padding: 28px 24px 30px;
   position: sticky;
   top: 18px;
-  --t: 9px;
-  clip-path: polygon(
-    0 var(--t),
-    2.5% 0,
-    5% var(--t),
-    7.5% 0,
-    10% var(--t),
-    12.5% 0,
-    15% var(--t),
-    17.5% 0,
-    20% var(--t),
-    22.5% 0,
-    25% var(--t),
-    27.5% 0,
-    30% var(--t),
-    32.5% 0,
-    35% var(--t),
-    37.5% 0,
-    40% var(--t),
-    42.5% 0,
-    45% var(--t),
-    47.5% 0,
-    50% var(--t),
-    52.5% 0,
-    55% var(--t),
-    57.5% 0,
-    60% var(--t),
-    62.5% 0,
-    65% var(--t),
-    67.5% 0,
-    70% var(--t),
-    72.5% 0,
-    75% var(--t),
-    77.5% 0,
-    80% var(--t),
-    82.5% 0,
-    85% var(--t),
-    87.5% 0,
-    90% var(--t),
-    92.5% 0,
-    95% var(--t),
-    97.5% 0,
-    100% var(--t),
-    100% 100%,
-    97.5% calc(100% - var(--t)),
-    95% 100%,
-    92.5% calc(100% - var(--t)),
-    90% 100%,
-    87.5% calc(100% - var(--t)),
-    85% 100%,
-    82.5% calc(100% - var(--t)),
-    80% 100%,
-    77.5% calc(100% - var(--t)),
-    75% 100%,
-    72.5% calc(100% - var(--t)),
-    70% 100%,
-    67.5% calc(100% - var(--t)),
-    65% 100%,
-    62.5% calc(100% - var(--t)),
-    60% 100%,
-    57.5% calc(100% - var(--t)),
-    55% 100%,
-    52.5% calc(100% - var(--t)),
-    50% 100%,
-    47.5% calc(100% - var(--t)),
-    45% 100%,
-    42.5% calc(100% - var(--t)),
-    40% 100%,
-    37.5% calc(100% - var(--t)),
-    35% 100%,
-    32.5% calc(100% - var(--t)),
-    30% 100%,
-    27.5% calc(100% - var(--t)),
-    25% 100%,
-    22.5% calc(100% - var(--t)),
-    20% 100%,
-    17.5% calc(100% - var(--t)),
-    15% 100%,
-    12.5% calc(100% - var(--t)),
-    10% 100%,
-    7.5% calc(100% - var(--t)),
-    5% 100%,
-    2.5% calc(100% - var(--t)),
-    0 100%
-  );
+  box-shadow: 10px 10px 0 var(--ink);
 }
 .receipt h2 {
   font: inherit;
@@ -195,10 +118,11 @@ h1 span {
   position: absolute;
   left: -4px;
   right: -4px;
-  top: 50%;
-  height: 1.5px;
+  top: calc(50% - 4px);
+  height: 9px;
   background: var(--pink);
-  transform: rotate(-0.6deg);
+  mix-blend-mode: multiply;
+  opacity: 0.75;
 }
 .why {
   font-size: 14px;
@@ -207,9 +131,10 @@ h1 span {
   margin: 0 0 9px;
 }
 .big {
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font:
+    400 24px / 1.2 "Dela Gothic One",
+    sans-serif;
+  letter-spacing: -0.03em;
 }
 .bars {
   height: 52px;
@@ -226,13 +151,15 @@ h1 span {
 }
 main section {
   background: #fff;
-  padding: 24px clamp(16px, 2.4vw, 32px) 28px;
-  margin-bottom: 18px;
+  padding: 26px clamp(16px, 2.4vw, 32px) 30px;
+  margin-bottom: 0;
+  border-top: 3px solid var(--ink);
 }
 h2 {
-  font-size: 25px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font:
+    400 clamp(22px, 2.1vw, 29px) / 1.15 "Dela Gothic One",
+    sans-serif;
+  letter-spacing: -0.03em;
 }
 h2 + p {
   color: var(--soft);
@@ -244,14 +171,14 @@ h2 + p {
   margin: 0;
 }
 .rail > p {
-  color: #453e5e !important;
+  color: var(--ink) !important;
 }
 .n,
 .when {
   white-space: nowrap;
 }
 #asks {
-  background: #cb1f58;
+  background: var(--ink);
   color: #fff;
 }
 #asks p {
@@ -263,13 +190,14 @@ h2 + p {
 }
 .rail {
   background: transparent !important;
-  padding: 0 !important;
+  padding: 0 0 22px !important;
+  border: 0 !important;
 }
 .months {
   display: flex;
   gap: 6px;
   align-items: flex-start;
-  border-top: 9px solid #6f7f8b;
+  border-top: 10px solid var(--ink);
   margin-top: 14px;
   min-height: 300px;
   overflow-x: auto;
@@ -279,7 +207,6 @@ h2 + p {
   flex: 1 0 52px;
   background: #fff;
   border: 0;
-  border-radius: 0;
   padding: 8px 2px 0;
   font:
     500 14px / 1.3 "Red Hat Mono",
@@ -294,19 +221,19 @@ h2 + p {
   margin-top: 6px;
 }
 .months button .real {
-  border-top: 1px dashed var(--ink);
-  background: repeating-linear-gradient(#fff 0 6px, #c9c4de 6px 8px);
+  border-top: 0;
+  background: #d9daf5;
 }
 .months button .not {
   background: var(--not);
 }
 .months button[aria-pressed="true"] {
-  background: var(--real);
+  background: var(--ink);
   color: #fff;
   transform: translateY(8px);
 }
 .months button[aria-pressed="true"] .real {
-  background: repeating-linear-gradient(var(--real) 0 6px, #a79ddb 6px 8px);
+  background: #5b5de0;
 }
 .months small {
   font-size: 13px;
@@ -331,8 +258,8 @@ h2 + p {
 }
 .bar {
   grid-column: 1 / 3;
-  height: 14px;
-  background: #ecebf4;
+  height: 20px;
+  background: #ffdbe4;
   position: relative;
 }
 .bar i {
@@ -361,7 +288,7 @@ h2 + p {
 #cats .set input {
   width: 92px;
   padding: 3px 7px;
-  border: 1.5px solid #8d86a8;
+  border: 2px solid var(--ink);
   margin-left: 6px;
 }
 #subs li {
@@ -373,21 +300,23 @@ h2 + p {
   border-bottom: 1px solid var(--line);
 }
 #subs .day {
-  width: 40px;
+  width: 42px;
   text-align: center;
-  border: 1.5px solid var(--ink);
+  border: 0;
+  background: var(--ink);
+  color: #fff;
   font:
-    700 17px / 1.2 "Red Hat Mono",
+    700 17px / 1 "Red Hat Mono",
     monospace;
-  padding: 6px 0 5px;
-  border-top-width: 8px;
+  padding: 12px 0;
+  border-radius: 50%;
 }
 #subs small {
   display: block;
   color: var(--soft);
 }
 #subs small.up {
-  color: #b81a50;
+  color: #c0164a;
 }
 #subs .cut b,
 #subs .cut .p {
@@ -402,16 +331,16 @@ button,
 .file {
   background: #fff;
   color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 3px;
-  padding: 7px 14px;
-  font-weight: 600;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  padding: 7px 15px;
+  font-weight: 700;
   cursor: pointer;
   display: inline-block;
 }
 button:hover,
 .file:hover {
-  background: #efedf8;
+  background: #ffdbe4;
 }
 .file input {
   position: absolute;
@@ -440,9 +369,9 @@ button:hover,
 }
 .tools input,
 .tools select {
-  padding: 7px 9px;
-  border: 1.5px solid #8d86a8;
-  border-radius: 3px;
+  padding: 8px 10px;
+  border: 3px solid var(--ink);
+  border-radius: 0;
   background: #fff;
 }
 .scroll {
@@ -472,12 +401,12 @@ th {
   padding-right: 0;
 }
 tr.off td:nth-child(n + 2) {
-  color: #77708f;
+  color: #6163a5;
   text-decoration: line-through;
   text-decoration-color: var(--pink);
 }
 td select {
-  border: 1.5px solid #8d86a8;
+  border: 2px solid var(--ink);
   background: #fff;
   padding: 3px;
 }
@@ -489,9 +418,34 @@ td input {
 footer {
   font-size: 15px;
   max-width: 76ch;
+  padding-top: 22px;
 }
 footer a {
   color: inherit;
+}
+.discs {
+  position: absolute;
+  right: clamp(16px, 3.5vw, 52px);
+  top: 16px;
+  bottom: 10px;
+  aspect-ratio: 1;
+  max-width: 32vw;
+}
+.discs i {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: multiply;
+}
+.discs i:first-child {
+  inset: 0;
+  background: radial-gradient(circle, #17199c 1.9px, #ffffff00 2.2px) 0 0 / 8px 8px;
+}
+.discs i:last-child {
+  width: calc(var(--k, 0.8) * 100%);
+  aspect-ratio: 1;
+  left: 0;
+  bottom: 0;
+  background: #17199c;
 }
 @media (max-width: 960px) {
   .counter {
@@ -501,6 +455,16 @@ footer a {
     position: static;
     max-width: 460px;
     margin: auto;
+  }
+}
+@media (max-width: 760px) {
+  .discs {
+    right: -70px;
+    max-width: none;
+    opacity: 0.28;
+  }
+  h1 {
+    max-width: none;
   }
 }
 @media (max-width: 480px) {

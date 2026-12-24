@@ -124,6 +124,10 @@
       el('span', { text: `${when(month, { month: 'long' })} looks like ${dollars(s.money_out, true)}.` }),
       el('span', { text: `You spent ${dollars(s.real_spending, true)}.` }),
     );
+    // Two discs whose areas match the two amounts in the headline.
+    document
+      .querySelector('.discs')
+      .style.setProperty('--k', Math.sqrt(Math.min(1, s.real_spending / (s.money_out || 1))).toFixed(3));
     const list = Object.entries(byCategory(transactions, month, changes))
       .filter(([, v]) => v)
       .sort((a, b) => b[1] - a[1]);
