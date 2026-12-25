@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>True Spend</title>
 <meta name="description" content="A spending dashboard that separates real spending from transfers, card payments and refunds.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect x='3' y='10' width='15' height='12' fill='%23086b5f'/%3E%3Crect x='20' y='10' width='9' height='12' fill='%23b9bcc6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect x='3' y='10' width='15' height='12' fill='%23437742'/%3E%3Crect x='20' y='10' width='9' height='12' fill='%23f5ecc2'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://rbbtz.github.io/true-spend/"><meta name="author" content="Rob Betz"><meta property="og:type" content="website"><meta property="og:title" content="True Spend"><meta property="og:description" content="A spending dashboard that separates real spending from transfers, card payments and refunds."><meta property="og:url" content="https://rbbtz.github.io/true-spend/"><meta property="og:image" content="https://rbbtz.github.io/true-spend/docs/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Red+Hat+Mono:wght@400;500;700&family=Red+Hat+Text:wght@400;600;700&display=swap">
@@ -21,7 +21,7 @@
 <main>
   <section class="rail"><h2>Pick a month</h2><p>A longer slip means more money went out. The dotted end was never spending.</p><div class="months" id="months"></div></section>
   <section id="asks" hidden><h2>One question before the total is right</h2><p id="ask"></p></section>
-  <section><h2>Where it went</h2><p>Set a limit for a category and the bar turns pink when you pass it.</p><ul id="cats"></ul></section>
+  <section><h2>Where it went</h2><p>Set a limit for a category and the bar turns coral when you pass it.</p><ul id="cats"></ul></section>
   <section><h2>Repeating charges</h2><p id="subtotal"></p><ul id="subs"></ul></section>
   <section><h2 id="listtitle"></h2><div class="tools"><div><label for="find">Search</label><input id="find" type="search" placeholder="Merchant"></div><div><label for="show">Show</label><select id="show"><option value="all">Everything</option><option value="on">Counted as spending</option><option value="off">Left out</option></select></div><button type="button" id="undo">Undo my changes</button><button type="button" id="export">Download this month</button></div>
   <div class="scroll" tabindex="0" role="region" aria-label="Scrolls sideways on small screens"><table><thead><tr><th scope="col">Counts</th><th scope="col">Date</th><th scope="col">Merchant</th><th scope="col">What it is</th><th scope="col">Split with</th><th scope="col" class="n">Your cost</th></tr></thead><tbody id="rows"></tbody></table></div></section>

@@ -40,7 +40,7 @@ A budget built on the first number is wrong by 64 percent before anyone looks at
 | Finds subscriptions and price increases | Two of the five went up during the year |
 | Asks about money from payment apps | It might be a repaid dinner or a gift, and only the person knows |
 | Lets the person count or ignore any record | The rules will sometimes be wrong, and the fix should take one click |
-| A limit for each category | Shows what is left to spend and turns pink when a limit is passed |
+| A limit for each category | Shows what is left to spend and turns coral when a limit is passed |
 | Split a purchase | Counts only one share of a dinner or a trip |
 | Cross out a subscription | Shows what dropping it would save in a year |
 | Search and filter | Finds one record in a long month |
@@ -49,7 +49,9 @@ A budget built on the first number is wrong by 64 percent before anyone looks at
 
 ## How the design works
 
-The page is printed in two inks, like a Risograph: blue and fluorescent pink. Solid blue is money that was spent. Dots are money that moved without being spent, such as transfers and card payments. The two discs in the header are drawn to scale, so the gap between the bank's number and the real one is visible before you read it. The receipt keeps every removed line on show, crossed out in pink with the reason.
+The page is printed in two inks, like a Risograph: near black and coral. Solid ink is money that was spent. Dots are money that moved without being spent, such as transfers and card payments. The two discs in the header are drawn to scale, so the gap between the bank's number and the real one is visible before you read it. The receipt keeps every removed line on show, crossed out in coral with the reason.
+
+The colors come from one set in _A Dictionary of Color Combinations_, which Sanzo Wada began in the 1930s. Every project of mine uses the same set.
 
 ## How it works
 
